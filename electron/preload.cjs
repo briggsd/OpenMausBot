@@ -641,7 +641,7 @@ const bridge = {
     onStatus: hear("environments:status-changed", null),
     onOpenSettings: hear("workspaces:open-settings"),
   },
-  cloudAccount: process.argv.includes("--omb-company-desktop=1") ? {
+  cloudAccount: process.argv.includes("--omb-company-desktop=1") && !process.argv.includes("--omb-no-cloud=1") ? {
     state: () => ipcRenderer.invoke("cloud-account:state"),
     begin: () => ipcRenderer.invoke("cloud-account:begin"),
     signInAgain: () => ipcRenderer.invoke("cloud-account:signInAgain"),
@@ -775,7 +775,7 @@ const bridge = {
     onChanged: hear("two-places:changed", null),
   },
   // Who is signed in on this device: this app's own pages only (main checks the sender). No token ever comes through here.
-  accounts: process.argv.includes("--omb-company-desktop=1") ? {
+  accounts: process.argv.includes("--omb-company-desktop=1") && !process.argv.includes("--omb-no-cloud=1") ? {
     list: () => ipcRenderer.invoke("accounts:list"),
     signOut: id => ipcRenderer.invoke("accounts:sign-out", String(id)),
     addStart: email => ipcRenderer.invoke("accounts:add-start", String(email)),
@@ -790,13 +790,13 @@ const bridge = {
     onOpenSheet: hear("accounts:open-sheet", (request) => request && typeof request === "object" ? request : {}),
   } : undefined,
   // Any place's page: opens the accounts sheet on the rail's page, from the person's click. The page learns nothing of them.
-  accountSheet: process.argv.includes("--omb-company-desktop=1") ? {
+  accountSheet: process.argv.includes("--omb-company-desktop=1") && !process.argv.includes("--omb-no-cloud=1") ? {
     offered: () => ipcRenderer.invoke("accounts:offered"),
     who: () => ipcRenderer.invoke("accounts:who"),
     open: () => isLocalPage || navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("accounts:open") : Promise.reject(new Error("Choose your account to open it.")),
   } : undefined,
-  cloudPlan: process.argv.includes("--omb-company-desktop=1") ? {
+  cloudPlan: process.argv.includes("--omb-company-desktop=1") && !process.argv.includes("--omb-no-cloud=1") ? {
     state: () => ipcRenderer.invoke("cloud-plan:state"),
     manage: () => isLocalPage || navigator.userActivation?.isActive === true
       ? ipcRenderer.invoke("cloud-plan:manage") : Promise.reject(new Error("Choose Manage to open your Plan page.")),

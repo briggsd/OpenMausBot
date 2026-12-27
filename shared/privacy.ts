@@ -25,7 +25,7 @@ export interface PrivacyStatus {
   dailyCheckinForcedBy?: DailyCheckinForcedBy;
 }
 
-/** config.json `privacy`: absent means on, and Off the grid absent means off. */
+/** config.json `privacy`: absent means off. */
 export interface PrivacyConfig {
   offTheGrid?: boolean;
   usageData?: boolean;
@@ -60,7 +60,7 @@ export function offTheGridForcedBy(env: Env): OffTheGridForcedBy | undefined {
 export function privacyStatus(config: PrivacyConfig | undefined, env: Env): PrivacyStatus {
   const usageForced = usageDataForcedBy(env), checkinForced = dailyCheckinForcedBy(env), gridForced = offTheGridForcedBy(env);
   const offTheGrid = Boolean(gridForced) || config?.offTheGrid === true;
-  const usageDataChoice = config?.usageData !== false, dailyCheckinChoice = config?.dailyCheckin !== false;
+  const usageDataChoice = config?.usageData === true, dailyCheckinChoice = config?.dailyCheckin === true;
   return {
     offTheGrid,
     ...(gridForced ? { offTheGridForcedBy: gridForced } : {}),

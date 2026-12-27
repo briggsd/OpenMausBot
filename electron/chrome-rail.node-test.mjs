@@ -365,7 +365,7 @@ test("main's own wiring: the choice is this desktop's, and the pages hear the ra
   const { made, createView } = viewMaker();
   const kept = { hidden: false }, signals = [], handlers = new Map();
   let listed = [{ id: "local" }, { id: "home" }];
-  const context = vm.createContext({ createChromeRail, CHROME_RAIL_PATH, WebContentsView: function WebContentsView(options) { return createView(options); },
+  const context = vm.createContext({ createChromeRail, CHROME_RAIL_PATH, MAUSBOT_CLOUD: false, WebContentsView: function WebContentsView(options) { return createView(options); },
     path: { join: (...parts) => parts.join("/") }, __dirname: "/app", slog: () => {}, desktopCompanionRendererArguments: () => [],
     app: { isPackaged: true, getVersion: () => "0.1.133" }, desktopRemoteAccess: null, rendererOrigin: () => "http://127.0.0.1:8799", serverReady: true,
     railList: () => listed, desktopPrefs: { railHidden: () => kept.hidden, setRailHidden: (hidden) => { kept.hidden = hidden; } },

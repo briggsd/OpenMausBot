@@ -45,7 +45,7 @@ beforeEach(() => {
   globalThis.localStorage?.clear();
   store.bots = [{ id: "chief" }]; store.saved = []; store.dispatch = vi.fn(); store.track = vi.fn(); store.screen = {}; store.refuse = false;
   store.prompts = { upgradeCards: true, cloudPopup: true };
-  store.config = { cloudHome: true, onboarding: { completedAt: "2026-09-01", version: 1, reelSeen: true, hintsSeen: ["met-chief"] } };
+  store.config = { cloudHome: true, features: { promotions: true }, onboarding: { completedAt: "2026-09-01", version: 1, reelSeen: true, hintsSeen: ["met-chief"] } };
   snapshot = { status: "paid", tier: "starter", usage };
   container = document.createElement("div"); document.body.append(container); root = createRoot(container);
 });
@@ -116,7 +116,7 @@ describe("the upgrade card in a chat", () => {
 
   it("renders nothing with the server's switch off, promotional messages off, or a server that says nothing of it", async () => {
     for (const off of [() => { store.prompts = { upgradeCards: false, cloudPopup: true }; }, () => { store.prompts = null; }, () => { store.config.features = { promotions: false }; }]) {
-      forgetAnnouncementCards(); store.prompts = { upgradeCards: true, cloudPopup: true }; store.config = { ...store.config, features: {} };
+      forgetAnnouncementCards(); store.prompts = { upgradeCards: true, cloudPopup: true }; store.config = { ...store.config, features: { promotions: true } };
       off();
       const plan = bridge();
       await show(plan);
@@ -138,7 +138,7 @@ describe("the upgrade card in a chat", () => {
       ["an Admin that changes no plans from the app", () => { snapshot = { status: "paid", tier: "starter", usage: { ...usage, upgrades: [] } }; return bridge(); }],
     ];
     for (const [name, arrange] of cases) {
-      store.config = { cloudHome: true, onboarding: { completedAt: "2026-09-01", version: 1, reelSeen: true, hintsSeen: [] } }; snapshot = { status: "paid", tier: "starter", usage };
+      store.config = { cloudHome: true, features: { promotions: true }, onboarding: { completedAt: "2026-09-01", version: 1, reelSeen: true, hintsSeen: [] } }; snapshot = { status: "paid", tier: "starter", usage };
       await show(arrange());
       expect(container.innerHTML, name).toBe(""); expect(store.saved, name).toEqual([]);
       await act(async () => root.unmount()); root = createRoot(container);

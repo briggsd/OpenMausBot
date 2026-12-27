@@ -22,8 +22,8 @@ export function desktopPrivacy(readConfig, env = process.env) {
   const completedAt = config && typeof config === "object" ? config.onboarding?.completedAt : undefined;
   const offTheGrid = offTheGridForced(env) || privacy.offTheGrid === true;
   return {
-    usageData: !offTheGrid && !usageDataForced(env) && privacy.usageData !== false,
-    dailyCheckin: !offTheGrid && !dailyCheckinForced(env) && privacy.dailyCheckin !== false,
+    usageData: !offTheGrid && !usageDataForced(env) && privacy.usageData === true,
+    dailyCheckin: !offTheGrid && !dailyCheckinForced(env) && privacy.dailyCheckin === true,
     onboarded: typeof completedAt === "string" && completedAt.trim() !== "",
   };
 }

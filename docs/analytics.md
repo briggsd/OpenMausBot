@@ -26,8 +26,8 @@ Engines' own telemetry). Website icons still load (see Website icons below).
 
 | Switch | On by default | What it sends | Turning it off stops |
 | --- | --- | --- | --- |
-| **Share usage data** | Yes, and asked on the first welcome screen | Anonymous product events from the app's pages (the Events table below), the daily snapshot of what is set up, and the desktop app's launch stages, to PostHog; @devs bug reports and their status questions, to MausBot Cloud | All of that. Gemini CLI, Qwen Code and Kimi CLI are told to turn their own telemetry off too (below) |
-| **Daily check-in** | Yes, in Settings only | One `app_active` event a day: a random install id, the app version, the operating system and the kind of app | The check-in, and its id is deleted |
+| **Share usage data** | No, and asked on the first welcome screen | Anonymous product events from the app's pages (the Events table below), the daily snapshot of what is set up, and the desktop app's launch stages, to PostHog; @devs bug reports and their status questions, to MausBot Cloud | All of that. Gemini CLI, Qwen Code and Kimi CLI are told to turn their own telemetry off too (below) |
+| **Daily check-in** | No, in Settings only | One `app_active` event a day: a random install id, the app version, the operating system and the kind of app | The check-in, and its id is deleted |
 
 ### Share usage data
 
@@ -55,9 +55,9 @@ browser's earlier opt-out stays that browser's, and the server's switch is set i
 
 #### The first run
 
-The first welcome screen has one box, ticked: "Share anonymous usage data". Until the box is
+The first welcome screen has one box, unticked: "Share anonymous usage data". Until the box is
 answered, or the welcome ends without showing it (an AI is already working, or the place is hosted), nothing is sent:
-the page's events and the desktop app's launch stages wait in memory. Left ticked, they go; unticked, they are dropped.
+the page's events and the desktop app's launch stages wait in memory. Ticked, they go; left unticked, they are dropped.
 An install that already kept a choice, or finished its welcome before this version, is not held.
 
 #### Turning it off for a whole server

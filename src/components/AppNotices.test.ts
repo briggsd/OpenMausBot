@@ -159,7 +159,7 @@ beforeEach(() => {
   session = new Map(); f.viewerEmail = undefined;
   vi.stubGlobal("sessionStorage", { getItem: (key: string) => session.get(key) ?? null, setItem: (key: string, value: string) => session.set(key, value) });
   f.state = { connected: true, hydrated: true, bots: structuredClone(FIRST_REPLY), groups: [], routines: [], instances: [{ instanceId: "claude", snapshot: { state: "available", authenticated: true } }],
-    config: { onboarding: { ...EMPTY_ONBOARDING, completedAt: "2026-09-01", version: 1, hintsSeen: withTourFinished(undefined) } } };
+    config: { features: { promotions: true }, onboarding: { ...EMPTY_ONBOARDING, completedAt: "2026-09-01", version: 1, hintsSeen: withTourFinished(undefined) } } };
   vi.mocked(api).mockImplementation(async (_path, init) => {
     const patch = JSON.parse(String((init as RequestInit).body));
     f.state.config.onboarding.hintsSeen = patch.onboarding.hintsSeen;
@@ -1367,7 +1367,7 @@ describe("What's new for everyone once more: your own server, the sponsor's, the
   it("no sponsor's slide where its card is not for them: promotions off, an organization that refuses it, ModelGo already set up", async () => {
     for (const setup of [() => { f.state.config.features = { promotions: false }; }, () => { f.state.config.managedPolicy = { organizationName: "Acme", companyModelsOnly: false, allowedEngines: ["claudeAgent"] }; },
       () => { f.state.config.modelgo = { configured: true }; }]) {
-      due(); storage.delete(MODELGO_CARD_NOTICE); delete f.state.config.features; delete f.state.config.managedPolicy; delete f.state.config.modelgo; setup();
+      due(); storage.delete(MODELGO_CARD_NOTICE); f.state.config.features = { promotions: true }; delete f.state.config.managedPolicy; delete f.state.config.modelgo; setup();
       const html = await relaunch();
       expect(html, setup.toString()).toContain(SERVER); expect(html).not.toContain(SPONSOR); expect(html).not.toContain("Get a ModelGo key");
     }
@@ -2088,7 +2088,7 @@ describe("ModelGo's sponsor card, once more on its own", () => {
     delete f.state.config.managedPolicy;
     f.state.config.features = { promotions: false };
     expect(await relaunch(), "promotional messages off").not.toContain(TITLE);
-    delete f.state.config.features;
+    f.state.config.features = { promotions: true };
     expect(await relaunch()).toContain(TITLE);
     expect(storage.get(MODELGO_CARD_NOTICE), "none of those counted it seen").toBeUndefined();
   });
@@ -2223,7 +2223,7 @@ describe("AdPlug's partner card, once for everyone after the update", () => {
     f.brand = "default";
     f.state.config.features = { promotions: false };
     expect(await relaunch(), "promotional messages off").not.toContain(TITLE);
-    delete f.state.config.features;
+    f.state.config.features = { promotions: true };
     f.state.config.managedPolicy = { organizationName: "Acme", companyModelsOnly: true, allowedEngines: "all" };
     expect(await relaunch()).toContain(TITLE);
     expect(storage.get(ADPLUG_CARD_NOTICE), "none of those counted it seen").toBeUndefined();
@@ -2294,7 +2294,7 @@ describe("Hindsight's memory card, once for an admin who has not turned it on", 
     viewer = LOCAL_VIEWER;
     f.state.config.features = { promotions: false };
     expect(await relaunch(), "promotional messages off").not.toContain(TITLE);
-    delete f.state.config.features;
+    f.state.config.features = { promotions: true };
     expect(await relaunch()).toContain(TITLE);
   });
 
@@ -2486,7 +2486,7 @@ describe("the MausBot Cloud popup, once after the update", () => {
     expect(await relaunch().then(quiet), "not sold here").not.toContain(TITLE);
     desk.offered = true; f.state.config.features = { promotions: false };
     expect(await relaunch().then(quiet), "promotional messages off").not.toContain(TITLE);
-    delete f.state.config.features;
+    f.state.config.features = { promotions: true };
     expect(await relaunch().then(quiet)).toContain(TITLE);
   });
 

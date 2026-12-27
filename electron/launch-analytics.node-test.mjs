@@ -140,5 +140,5 @@ test("Off the grid, from the workspace or OMB_OFF_THE_GRID=1, drops every launch
     assert.equal(privacy.usageData, false);
     assert.equal(launchAnalyticsVerdict({ ...ON, choice: true, usageData: privacy.usageData, firstLaunch: false, lastVersion: "0.2.0", env }), "drop");
   }
-  assert.equal(desktopPrivacy(() => ({ privacy: { offTheGrid: false } }), {}).usageData, true, "off again, the detailed choice is back");
+  assert.equal(desktopPrivacy(() => ({ privacy: { offTheGrid: false, usageData: true } }), {}).usageData, true, "off again, the detailed choice is back");
 });

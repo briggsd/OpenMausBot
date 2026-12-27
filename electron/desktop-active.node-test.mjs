@@ -8,7 +8,7 @@ import { desktopPrivacy } from "./desktop-privacy.mjs";
 
 /** One computer: its prefs file, its workspace's config.json, what left it, and a calendar the test turns. Each
  * `start()` is a launch of the app. */
-function computer({ record = null, config = {}, packaged = true, env = {}, answer = () => ({ ok: true }) } = {}) {
+function computer({ record = null, config = { privacy: { dailyCheckin: true } }, packaged = true, env = {}, answer = () => ({ ok: true }) } = {}) {
   let saved = record, workspace = config, date = "2026-11-29", shown = false;
   const sent = [];
   const start = () => {
@@ -69,7 +69,7 @@ test("a start at login out of sight sends nothing and makes no id until a window
 });
 
 test("with the check-in off, in a development build or in CI nothing is sent and no id or day is stored", async () => {
-  for (const options of [{ config: { privacy: { dailyCheckin: false } } }, { env: { OMB_DAILY_CHECKIN: "0" } }, { packaged: false }, { env: { CI: "true" } }, { env: { OMB_SMOKE_TEST: "1" } }]) {
+  for (const options of [{ config: {} }, { config: { privacy: { dailyCheckin: false } } }, { env: { OMB_DAILY_CHECKIN: "0" } }, { packaged: false }, { env: { CI: "true" } }, { env: { OMB_SMOKE_TEST: "1" } }]) {
     const pc = computer(options);
     pc.show();
     await pc.start().check();
@@ -104,7 +104,7 @@ test("Off the grid, from the workspace or OMB_OFF_THE_GRID=1, sends no check-in 
 });
 
 test("the check-in survives usage data turned off, DO_NOT_TRACK and OMB_TELEMETRY=0", async () => {
-  for (const options of [{ record: { analytics: false } }, { config: { privacy: { usageData: false } } }, { env: { DO_NOT_TRACK: "1" } }, { env: { OMB_TELEMETRY: "0" } }]) {
+  for (const options of [{ record: { analytics: false } }, { config: { privacy: { usageData: false, dailyCheckin: true } } }, { env: { DO_NOT_TRACK: "1" } }, { env: { OMB_TELEMETRY: "0" } }]) {
     const pc = computer(options);
     pc.show();
     await pc.start().check();
