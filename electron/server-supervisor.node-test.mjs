@@ -354,7 +354,7 @@ function runForget(state) {
     AbortSignal,
     remoteMicrophoneRefused: new Set(),
     ownHome: { kick: async () => { calls.homeKicks.push(1); } },
-    desktopDataDir: () => "/Users/me/.openmausbot",
+    DATA_FOLDER: ".openmausbot", desktopDataDir: () => "/Users/me/.openmausbot",
     slog: () => {},
     session: { defaultSession: { fetch: async () => { order.push("logout"); return { ok: true }; }, clearStorageData: async () => {} } },
     setTimeout,
@@ -570,7 +570,7 @@ test("a child that will not stop aborts the switch before its lease is handed aw
 });
 
 test("boot reads the environment decision before the boot lease and never creates the missing dir", () => {
-  const boot = MAIN_SOURCE.slice(MAIN_SOURCE.indexOf("environmentsState = environmentsStore.read();"), MAIN_SOURCE.indexOf("app.setAsDefaultProtocolClient"));
+  const boot = MAIN_SOURCE.slice(MAIN_SOURCE.indexOf("environmentsState = environmentsStore.read();"), MAIN_SOURCE.indexOf("app.dock.setIcon(APP_ICON)"));
   const decision = boot.indexOf("bootEnvironmentDir(");
   const lease = boot.indexOf("acquireDataDirLease(");
   assert.ok(decision > 0 && decision < lease, "the missing-dir decision must precede the boot lease");

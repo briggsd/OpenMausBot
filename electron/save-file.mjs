@@ -1,5 +1,6 @@
 import fs from "node:fs";
 import nativeText from "./native-text.cjs";
+import { DATA_FOLDER } from "./edition.mjs";
 import path from "node:path";
 import { pipeline } from "node:stream/promises";
 import { fileURLToPath } from "node:url";
@@ -76,7 +77,7 @@ function isSameFile(left, right) {
 async function resolveSource(rawPath, { home, fsp, platform }) {
   const target = normalizeSourcePath(rawPath);
   const root = await canonicalPath(
-    path.join(home, ".openmausbot"),
+    path.join(home, DATA_FOLDER),
     fsp,
     "Only files created by your bots can be saved",
   );
